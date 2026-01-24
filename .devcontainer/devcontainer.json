@@ -1,0 +1,24 @@
+{
+    "name": "Jazzy Rover & Claw Dev",
+    "build": { "dockerfile": "Dockerfile",
+                "context": ".."
+     },
+    "workspaceFolder": "/workspaces/my_rover_project",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/my_rover_project,type=bind",
+    "containerEnv": {
+        "DISPLAY": "${localEnv:DISPLAY}",
+        "WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}"
+    },
+    "runArgs": ["--cap-add=SYS_PTRACE", "--security-opt", "seccomp=unconfined"],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-iot.vscode-ros",
+                "ms-python.python",
+                "ms-vscode.cpptools",
+                "foxglove.foxglove-extension"
+            ]
+        }
+    },
+    "remoteUser": "root"
+}
