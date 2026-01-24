@@ -28,6 +28,5 @@ Thumbs.db
 *.tmp
 *.log
 
-dev_ws/*frames_2026-01-21_14.50.35.gv
-dev_ws/*frames_2026-01-21_14.50.35.pdf
-.gitignore
+frames_2026-01-21_14.50.35.gv
+frames_2026-01-21_14.50.35.pdf
