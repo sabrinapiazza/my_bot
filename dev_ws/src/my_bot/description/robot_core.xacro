@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<!-- <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="six_wheel_rover">
 
     <!-- DIMENSIONS - Update these to match your actual rover -->
@@ -125,4 +125,4 @@
         </plugin>
     </gazebo>
 
-</robot>
+</robot> -->

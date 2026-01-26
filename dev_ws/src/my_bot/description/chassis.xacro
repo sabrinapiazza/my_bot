@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:macro name="chassis" params="prefix">
+    
+    <!-- Chassis link -->
+    <link name="${prefix}chassis_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <!-- Main body: 24" long x 10" wide x 6" tall -->
+          <box size="0.6096 0.254 0.1524"/>
+        </geometry>
+        <material name="dark_grey"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.6096 0.254 0.1524"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <!-- Total mass estimate: 30 lbs (13.6 kg) without battery -->
+        <!-- This includes chassis, motors, electronics, claw, sensors -->
+        <mass value="13.6"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia 
+          ixx="${(1/12) * 13.6 * (0.254*0.254 + 0.1524*0.1524)}" 
+          iyy="${(1/12) * 13.6 * (0.6096*0.6096 + 0.1524*0.1524)}" 
+          izz="${(1/12) * 13.6 * (0.6096*0.6096 + 0.254*0.254)}"
+          ixy="0.0" ixz="0.0" iyz="0.0"/>
+      </inertial>
+    </link>
+
+    <!-- Sensor deployment box (right side) -->
+    <link name="${prefix}deployment_box_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.15 0.15 0.1"/>
+        </geometry>
+        <material name="blue"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.15 0.15 0.1"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <mass value="0.5"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0.0" ixz="0.0" iyz="0.0"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}deployment_box_joint" type="fixed">
+      <parent link="${prefix}chassis_link"/>
+      <child link="${prefix}deployment_box_link"/>
+      <!-- Moved closer to centerline - 10" chassis is narrower -->
+      <origin xyz="0.15 0.127 0.126" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Sensor collection box (left side) -->
+    <link name="${prefix}collection_box_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.15 0.15 0.1"/>
+        </geometry>
+        <material name="green"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.15 0.15 0.1"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <mass value="0.5"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0.0" ixz="0.0" iyz="0.0"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}collection_box_joint" type="fixed">
+      <parent link="${prefix}chassis_link"/>
+      <child link="${prefix}collection_box_link"/>
+      <!-- Moved closer to centerline - 10" chassis is narrower -->
+      <origin xyz="0.15 -0.127 0.126" rpy="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+
+</robot>

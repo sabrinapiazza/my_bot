@@ -1,9 +1,36 @@
 <?xml version="1.0"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro"  name="robot">
+<robot name="garden_rover" xmlns:xacro="http://ros.org/wiki/xacro">
 
+  <xacro:include filename="$(find my_bot)/description/materials.xacro"/>
+  <xacro:include filename="$(find my_bot)/description/chassis.xacro"/>
+  <xacro:include filename="$(find my_bot)/description/wheels.xacro"/>
+  <xacro:include filename="$(find my_bot)/description/claw.xacro"/>
+  <xacro:include filename="$(find my_bot)/description/sensors/imu.xacro"/>
+  <xacro:include filename="$(find my_bot)/description/gazebo_plugins.xacro"/>
 
-    <xacro:include filename="robot_core.xacro"/>
+  <xacro:property name="wheel_radius" value="0.0762"/>
 
+  <link name="base_link"/>
 
-    
+  <joint name="base_to_chassis" type="fixed">
+    <parent link="base_link"/>
+    <child link="rover_chassis_link"/>
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:chassis prefix="rover_"/>
+
+  <xacro:driven_wheel prefix="rover" side="left" reflect="1"/>
+  <xacro:driven_wheel prefix="rover" side="right" reflect="-1"/>
+
+  <xacro:passive_wheel prefix="rover" position="front" side="left" reflect="1"/>
+  <xacro:passive_wheel prefix="rover" position="front" side="right" reflect="-1"/>
+
+  <xacro:passive_wheel prefix="rover" position="rear" side="left" reflect="1"/>
+  <xacro:passive_wheel prefix="rover" position="rear" side="right" reflect="-1"/>
+
+  <xacro:claw_assembly prefix="rover_"/>
+
+  <xacro:imu_sensor prefix="rover_"/>
+
 </robot>
