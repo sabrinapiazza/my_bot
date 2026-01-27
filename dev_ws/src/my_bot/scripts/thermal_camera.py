@@ -1,0 +1,1 @@
+#add your python script for thermal camera here

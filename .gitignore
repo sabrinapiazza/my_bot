@@ -1,0 +1,32 @@
+# ROS2 Build Artifacts
+build/
+install/
+log/
+.colcon/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# OS Files
+.DS_Store
+Thumbs.db
+*~
+
+# Bag files (large data files)
+*.bag
+*.db3
+
+# Temporary files
+*.swp
+*.tmp
+*.log
+
+frames_2026-01-21_14.50.35.gv
+frames_2026-01-21_14.50.35.pdf
