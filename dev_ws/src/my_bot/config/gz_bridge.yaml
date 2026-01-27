@@ -34,3 +34,9 @@
   ros_type_name: "sensor_msgs/msg/ContactsState"
   gz_type_name: "gz.msgs.Contacts"
   direction: GZ_TO_ROS
+
+  # GPS data
+  # Lidar data
+  # Thermal Sensor data
+  # Utrasonic Sensor data
+  

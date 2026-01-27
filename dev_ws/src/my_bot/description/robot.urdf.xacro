@@ -33,4 +33,9 @@
 
   <xacro:imu_sensor prefix="rover_"/>
 
+  <!-- add your gps tag here
+  add your lidar tag here
+  add your thermal sensor tag here 
+  add your ultrasonic sensor tag here -->
+
 </robot>
